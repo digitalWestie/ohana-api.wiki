@@ -1,4 +1,6 @@
-# How to install and deploy Ohana on Centos 6.0
+# How to install and deploy Ohana on Centos 6
+
+This guide covers environment set-up, installing, and deploying Ohana API on CentOS 6 using Apache 2 and Passenger.
 
 ## Install Prerequisites
 
@@ -8,7 +10,7 @@ Before you can run Ohana API, you'll need to have the following software package
 [postgres]: https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md
 [node]: https://github.com/codeforamerica/howto/blob/master/Node.js.md
 
-### Prerequisites: Installing [RVM and Ruby][ruby]
+### Installing [RVM and Ruby][ruby]
 
 Visit http://rvm.io and download gpg then curl latest rvm (don't download rails with it).
 Follow set up instructions which should suggest: 
@@ -25,6 +27,30 @@ Other useful RVM commands:
 
   `rvm list` - shows available versions
   `rvm use ruby-x.x.x` - to switch versions
+
+## Installing Passenger 
+
+See passenger guide section ['2.4. Installing or upgrading on Red Hat, Fedora, CentOS or ScientificLinux'](https://www.phusionpassenger.com/documentation/Users%20guide%20Apache.html#_installing_or_upgrading_on_red_hat_fedora_centos_or_scientificlinux) for reference. 
+
+Import gpg keys and install package:
+
+`rpm --import http://passenger.stealthymonkeys.com/RPM-GPG-KEY-stealthymonkeys.asc`
+`yum install http://passenger.stealthymonkeys.com/rhel/6/passenger-release.noarch.rpm`
+
+The following can be skipped: `yum install mod_passenger`
+
+Before proceeding, make sure ruby gems (package manager) is up to date: `gem update --system`
+
+Install the passenger gem: `gem install passenger`
+
+Run the Phusion Passenger installer: `passenger-install-apache2-module`
+
+At the end of the installation process, you will be asked to copy and paste a configuration snippet (containing LoadModule, PassengerRoot, etc.) into your Apache configuration file. If you’re upgrading, then you already had a similar configuration snippet. Be sure to remove the old one before pasting the new one.
+
+Copy and paste the load module text below existing text in httpd.conf (best put this with the other LoadModule calls). You will also be given an example document root, paste this into httpd.conf too. Once this is done restart the server.
+
+Verify that Phusion Passenger is installed and running by restarting your web server and running: `passenger-memory-stats`
+
 
 ### Install gems
 
