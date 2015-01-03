@@ -32,10 +32,9 @@ Other useful RVM commands:
 
 See passenger guide section ['2.4. Installing or upgrading on Red Hat, Fedora, CentOS or ScientificLinux'](https://www.phusionpassenger.com/documentation/Users%20guide%20Apache.html#_installing_or_upgrading_on_red_hat_fedora_centos_or_scientificlinux) for reference. 
 
-Import gpg keys and install package:
+Import gpg keys: `rpm --import http://passenger.stealthymonkeys.com/RPM-GPG-KEY-stealthymonkeys.asc`
 
-`rpm --import http://passenger.stealthymonkeys.com/RPM-GPG-KEY-stealthymonkeys.asc`
-`yum install http://passenger.stealthymonkeys.com/rhel/6/passenger-release.noarch.rpm`
+Install package: `yum install http://passenger.stealthymonkeys.com/rhel/6/passenger-release.noarch.rpm`
 
 The following can be skipped: `yum install mod_passenger`
 
