@@ -1,5 +1,14 @@
 # How to install and deploy Ohana on Centos 6.0
 
+## Install Prerequisites
+
+Before you can run Ohana API, you'll need to have the following software packages installed on your computer: Git, RVM, Ruby 2.1+, and Postgres. If you're on a Linux machine, you'll also need Node.js and libpq-dev.
+
+[build-tools]: https://github.com/codeforamerica/howto/blob/master/Build-Tools.md
+[ruby]: https://github.com/codeforamerica/howto/blob/master/Ruby.md
+[postgres]: https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md
+[node]: https://github.com/codeforamerica/howto/blob/master/Node.js.md
+
 ### Install gems
 
   bundle
