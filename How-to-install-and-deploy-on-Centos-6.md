@@ -87,34 +87,28 @@ To create database run `rake db:create` from the application's root directory.
 
 To add the database tables run `rake db:migrate`.
 
-### Edit configuration files
+**Configure environment variables**
 
-You should have the following two files in /config:
+Inside the config folder, you will find a file named application.example.yml. Copy its contents to a new file called application.yml, and read through the documentation. 
 
-  application.yml
-  settings.yml
+Inside the config folder, you will also find a file called settings.yml. In that file, there are many settings you can, and should, customize. Read through the documentation to learn how you can customize the app to suit your needs.
 
-See example.application.yml and example.settings.yml for guidance
+**Setup categories**
 
-### Setup categories (from applicaiton root directory):
-
-  rake db:seed
-
-### Add a super user to start with. Open rails console:
-
-  rails c
+From your application's root directory run `rake db:seed` to setup the default categories. This runs the script in `db/seeds.rb`.
 
 ### Add a super admin
 
-Replace following details with your preference:
+To open the application console run: `rails c`
 
+Replace following details with your credentials:
+
+```ruby
   a = Admin.create! :name => 'my name',
                     :email => 'ohana@samaritanhouse.com',
                     :password => 'ohanatest',
                     :password_confirmation => 'ohanatest',
                     :super_admin => true
   a.confirm!
-
-### Run application:
-
-  rails s
+```
+Once you are finished with the rails console type `exit` to quit the console.
