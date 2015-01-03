@@ -4,6 +4,9 @@
 
 Before you can run Ohana API, you'll need to have the following software packages installed on your computer: Git, RVM, Ruby 2.1+, and Postgres. If you're on a Linux machine, you'll also need Node.js and libpq-dev.
 
+Guides to install prerequisites: [Build tools][build-tools], [Ruby with RVM][ruby],
+[Postgres][postgres], and [Node.js][node] (Linux only).
+
 [build-tools]: https://github.com/codeforamerica/howto/blob/master/Build-Tools.md
 [ruby]: https://github.com/codeforamerica/howto/blob/master/Ruby.md
 [postgres]: https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md
