@@ -3,39 +3,37 @@
 There are two types of admin users: regular admins and super admins
 ## Capabilities of regular admins:
 
-- Can access their organization's data
+- Can create a new, unapproved organisation
+- Can access their organisation's data
 - Can access locations (and all associated entities) to which they have been added as an admin
-- Cannot create new organizations
-- Can create new locations for their organization
+- Can create new locations for their organisation
 - Can create new services for their locations
 
 ## Capabilities of super admins:
 
+- Can approve/un-approve new organisations
 - Can access the entire database
 - Can create, edit, and delete all entities
 
 Note that if there aren't any Organizations in the database yet, the "Add a new location" and "Add a new program" buttons on the admin home page will be hidden because Locations and Programs require a parent organization.
 
 ## How authorization is determined
-### For regular admins who sign in with their organization email, such as `john.doe@example.org`
-The app looks in the database for the domain name part of their email address (`example.org`). If it finds it, it gives them access to the organizations, locations and services that contain that domain name.
 
-### For regular admins who sign in with a generic email, such as `john.doe@gmail.com`
-They will get access to entities that are associated with locations to which they have been added as an admin. If there are none, they can request access to a specific location by asking a super admin or someone who already has access to that location. An admin can be added to a location by visiting that location in the admin interface, then clicking the `Add a new admin email` button, entering the email address, and clicking the `Save changes & apply edits to database` button at the bottom of the page.
-
-The list of domain names that are considered to be generic is customizable in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L29-54).
+### For regular admins
+They will get access to entities that are associated with organisations/services to which they have been added as an admin. If there are none, they can request access to a specific service by asking a super admin or someone who already has access to that service. An admin can be added to a service by visiting that service in the admin interface, then clicking the `Add a new admin email` button, entering the email address, and clicking the `Save changes & apply edits to database` button at the bottom of the page.
 
 ## How to make a user a super admin
-For security reasons, this needs to be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#user-and-admin-authentication-for-the-developer-portal-and-admin-interface) documentation.
+For security reasons, this needs to be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/digitalWestie/ohana-api/blob/master/INSTALL.md#user-and-admin-authentication-for-the-developer-portal-and-admin-interface) documentation.
 
 # Creating Entities
 ## Organizations
-You must be a super admin to create a new organization. Once the organization is created, you can create Contacts for it by visiting the organization and scrolling all the way down to the Contacts section.
+Once an organization is created, you can create Contacts for it by visiting the organization and scrolling all the way down to the Contacts section.
+
 To create a Location for an Organization:
 
 1. Click the `Add a new location` button from the admin home page
 
-2. Click inside the field labeled "Choose an organization", then start typing the name of the organization for which you wish to create a location
+2. Click inside the field labelled "Choose an organisation", then start typing the name of the organization for which you wish to create a location
 
 3. Once results appear, select the one you want
 
@@ -50,7 +48,7 @@ Any admin who has access to at least one organization can create a new program. 
 Any admin who has access to at least one organization can create a new location. Once the location is created, you can create Contacts and Services for it by visiting the location and scrolling all the way down to the Contacts and Services sections.
 
 ## Services
-Services must belong to a Location and a Location only. Therefore, they are created through Locations. To create a Service, you must first visit the Location that provides that Service, then create the Service for that Location. Once the Service is created, you can create Contacts for it by visiting the service and scrolling all the way down to the Contacts section.
+Services must belong to an Organisation and an Organisation only. Therefore, they are created through Organisations. To create a Service, you must first visit the organisation it should belong to or through the list of services. Once the Service is created, you can create Contacts for it by visiting the service and scrolling to the Contacts section. Likewise, locations for the service are added by scrolling down to the locations section. 
 
 # Deleting Entities
 ## Organizations
@@ -60,7 +58,7 @@ Deleting an Organization will delete all of its Contacts, all of its Locations, 
 Deleting a Program will delete all of its Services.
 
 ## Locations
-Deleting a Location will delete its Address, its Mail Address, all of its Contacts, all of its Phones, all of its Regular Schedules, all of its Holiday Schedules, all of its Services, and all entities that get deleted when Contacts and Services are deleted.
+Deleting a Location will delete its Address, its Mail Address, all of its Contacts, all of its Phones, all of its Regular Schedules, all of its Holiday Schedules, and all entities that get deleted when Contacts and Services are deleted.
 
 ## Services
 Deleting a Service will delete all of its Contacts, all of its Regular Schedules, all of its Holiday Schedules, and all entities that get deleted when Contacts are deleted.
@@ -70,14 +68,14 @@ Deleting a Contact will delete all of its Phones. Unlike the entities above, del
 
 # Editing Entities
 ## Ensuring data consistency
-Some fields allow you to enter multiple values, such as languages, funding sources, and service areas. To make sure that the data is entered consistently, and to eliminate the chance of duplicates and spelling errors, it is recommended that you define a list of accepted values in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml). Out of the box, values are already provided for accepted_payments, funding_sources, languages, required_documents, and valid_service_areas, but you are encouraged to edit them to suit your needs, and to add entries for other fields as you see fit.
+Some fields allow you to enter multiple values, such as languages, funding sources, and service areas. To make sure that the data is entered consistently, and to eliminate the chance of duplicates and spelling errors, it is recommended that you define a list of accepted values in [settings.yml](https://github.com/digitalWestie/ohana-api/blob/master/config/settings.yml). Out of the box, values are already provided for accepted_payments, funding_sources, languages, required_documents, and valid_service_areas, but you are encouraged to edit them to suit your needs, and to add entries for other fields as you see fit.
 
 The fields that don't have default values are accreditations, licenses, and keywords. Values for those can be created on the spot by entering the term, then pressing the comma key on the keyboard, as shown below:
 
 ![Entering multiple values in a field](http://cl.ly/image/3D3E0L450W45/download/Screen%20Recording%202014-12-04%20at%2005.00%20PM.gif)
 
 ## Converting a field from freeform entry of multiple items into a selection of predefined items (for developers)
-If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list that you define in settings.yml. [This commit](https://github.com/codeforamerica/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made.
+If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list that you define in settings.yml. [This commit](https://github.com/digitalWestie/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made.
 
 ## How to extract all the possible values for a field from your data (for developers)
 In order to determine whether your data conforms to your desired predefined list for a particular field, or if you want to create that predefined list based on your data, you can find out all the possible values for a field by running a command similar to the one below in the Rails console:
@@ -97,8 +95,8 @@ services.each do |service|
 end
 ```
 
-## Changing the Organization associated with a Location
-This is not common. If you find that many Locations are associated with the wrong Organization, or Services that are associated with the wrong Location, it indicates your original data is corrupted. In that case, you should fix your data and [import](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files) it again.
+## Changing the Organisation associated with a Location
+This is not common. If you find that many Locations are associated with the wrong Organization, or Services that are associated with the wrong Location, it indicates your original data is corrupted. In that case, you should fix your data and [import](https://github.com/digitalWestie/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files) it again.
 
 If you only have a very small number of entities to fix, you can follow these steps:
 * Click the "Add new location" button
