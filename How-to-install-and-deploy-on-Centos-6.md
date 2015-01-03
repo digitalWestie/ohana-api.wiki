@@ -81,17 +81,11 @@ Get a copy of the code: `git clone <repository location>` e.g. `git clone https:
 
 **Setup the postgres database**
 
-Set a username and password (if any) in
+Create a postgres database user with the same username and password as found in `ohana-api/config/database.yml`.
 
-  config/database.yml
+To create database run `rake db:create` from the application's root directory.
 
-Then to create databse:
-
-  rake db:create
-
-To add database tables:
-
-  rake db:migrate
+To add the database tables run `rake db:migrate`.
 
 ### Edit configuration files
 
