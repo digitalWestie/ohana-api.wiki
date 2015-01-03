@@ -69,15 +69,17 @@ Finally, restart the server and test the example with your browser.
 
 ## Install Ohana
 
+**Get the application from github**
+
 Install git source control unless already installed: `yum install git`
 
 Get a copy of the code: `git clone <repository location>` e.g. `git clone https://github.com/digitalWestie/ohana-api`
 
-Install required gems (nb these are listed in the application's Gemfile)
+**Install Ohana's required gems** 
 
- `bundle install`
+`bundle install` - this will install the gems listed in the application's `Gemfile` 
 
-Setup the postgres database
+**Setup the postgres database**
 
 Set a username and password (if any) in
 
