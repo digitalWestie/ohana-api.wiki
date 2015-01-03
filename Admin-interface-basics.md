@@ -23,7 +23,7 @@ Note that if there aren't any Organizations in the database yet, the "Add a new 
 They will get access to entities that are associated with organisations/services to which they have been added as an admin. If there are none, they can request access to a specific service by asking a super admin or someone who already has access to that service. An admin can be added to a service by visiting that service in the admin interface, then clicking the `Add a new admin email` button, entering the email address, and clicking the `Save changes & apply edits to database` button at the bottom of the page.
 
 ## How to make a user a super admin
-For security reasons, this needs to be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/digitalWestie/ohana-api/blob/master/INSTALL.md#user-and-admin-authentication-for-the-developer-portal-and-admin-interface) documentation.
+This can be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/digitalWestie/ohana-api/blob/master/INSTALL.md#user-and-admin-authentication-for-the-developer-portal-and-admin-interface) documentation. Alternatively, a super admin can can change regular admins to super admins by visiting the table of users and checking the box in 'super admin' the appropriate row. 
 
 # Creating Entities
 ## Organizations
