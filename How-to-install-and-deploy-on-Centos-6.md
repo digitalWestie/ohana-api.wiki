@@ -48,8 +48,24 @@ At the end of the installation process, you will be asked to copy and paste a co
 
 Copy and paste the load module text below existing text in httpd.conf (best put this with the other LoadModule calls). You will also be given an example document root, paste this into httpd.conf too. Once this is done restart the server.
 
-Verify that Phusion Passenger is installed and running by restarting your web server and running: `passenger-memory-stats`
+Verify that Phusion Passenger is installed and running by restarting your web server and running: `passenger-memory-stats`. You should see a list of processes with memory usage stats. 
 
+### Testing a Hello World application with Passenger
+
+Follow the guide covered in section ['3.1. Tutorial/example: writing and deploying a Hello World Rack application'](https://www.phusionpassenger.com/documentation/Users%20guide%20Apache.html#_tutorial_example_writing_and_deploying_a_hello_world_rack_application) of the Phusion Passenger guide. 
+
+Create an application folder, within that, create folders app, public, and tmp folders, then paste helloworld code into config.ru under the application folder. 
+
+Setup httpd.conf to point to the application/public folder e.g.:
+
+    <VirtualHost *:80>
+      ServerName www.rackexample.com
+      DocumentRoot /webapps/rack_example/public
+      ....
+
+Make sure config.ru is executable, and app's public and parent directories are readable by Apache: `chown -R apache:apache test_app`
+
+Finally, restart the server and test the example with your browser.
 
 ### Install gems
 
