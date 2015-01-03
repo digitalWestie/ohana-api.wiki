@@ -2,15 +2,29 @@
 
 ## Install Prerequisites
 
-Before you can run Ohana API, you'll need to have the following software packages installed on your computer: Git, RVM, Ruby 2.1+, and Postgres. If you're on a Linux machine, you'll also need Node.js and libpq-dev.
+Before you can run Ohana API, you'll need to have the following software packages installed on your computer: Git, RVM, Ruby 2.1+, and [Postgres][postgres]. If you're on a Linux machine, you'll also need [Node.js][node] and libpq-dev.
 
-Guides to install prerequisites: [Build tools][build-tools], [Ruby with RVM][ruby],
-[Postgres][postgres], and [Node.js][node] (Linux only).
-
-[build-tools]: https://github.com/codeforamerica/howto/blob/master/Build-Tools.md
 [ruby]: https://github.com/codeforamerica/howto/blob/master/Ruby.md
 [postgres]: https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md
 [node]: https://github.com/codeforamerica/howto/blob/master/Node.js.md
+
+### Prerequisites: Installing [RVM and Ruby][ruby]
+
+Visit http://rvm.io and download gpg then curl latest rvm (don't download rails with it).
+Follow set up instructions which should suggest: 
+  
+  Adding user admin to group rvm (usermod -G rvm admin).
+  run source /etc/profile.d....
+  logout and login
+
+Installing Ruby version 2.1.2 using rvm: `rvm install ruby-2.1.2`
+
+Test this by calling `which ruby`
+
+Other useful RVM commands:
+
+  `rvm list` - shows available versions
+  `rvm use ruby-x.x.x` - to switch versions
 
 ### Install gems
 
