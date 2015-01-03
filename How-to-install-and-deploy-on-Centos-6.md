@@ -97,7 +97,7 @@ Inside the config folder, you will also find a file called settings.yml. In that
 
 From your application's root directory run `rake db:seed` to setup the default categories. This runs the script in `db/seeds.rb`.
 
-### Add a super admin
+** Add a super admin **
 
 To open the application console run: `rails c`
 
