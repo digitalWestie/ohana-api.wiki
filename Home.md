@@ -1,6 +1,6 @@
 ###Installation
 
-To install and run the API on your computer, follow the [installation instructions](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md).
+To install and run the API on your computer, follow the [installation instructions](https://github.com/digitalWestie/ohana-api/blob/master/INSTALL.md).
 
 [[Populating the Postgres database from OpenReferral compliant CSV files]]
 
