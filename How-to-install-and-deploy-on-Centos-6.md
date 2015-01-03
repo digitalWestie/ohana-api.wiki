@@ -67,13 +67,19 @@ Make sure config.ru is executable, and app's public and parent directories are r
 
 Finally, restart the server and test the example with your browser.
 
-### Install gems
+## Install Ohana
 
-  bundle
+Install git source control unless already installed: `yum install git`
 
-### Setup database
+Get a copy of the code: `git clone <repository location>` e.g. `git clone https://github.com/digitalWestie/ohana-api`
 
-Set-up postgres username and password (if any) in
+Install required gems (nb these are listed in the application's Gemfile)
+
+ `bundle install`
+
+Setup the postgres database
+
+Set a username and password (if any) in
 
   config/database.yml
 
