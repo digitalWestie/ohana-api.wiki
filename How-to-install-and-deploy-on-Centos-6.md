@@ -121,7 +121,7 @@ Once you are finished with the rails console type `exit` to quit the console.
 
 In a production environment Rails apps use the [Asset Pipeline](http://guides.rubyonrails.org/asset_pipeline.html) to compress and fingerprint image, JavaScript, and CSS assets. Therefore these assets need to be compiled before they are available to the application. 
 
-To compile assets run: `RAILS_ENV=production rake assets:precompile`. If this process is interrupted or doesn't work try removing any existing files first by running: `rake assets:clean`.
+To compile assets run: `RAILS_ENV=production rake assets:precompile`. If this process is interrupted or doesn't work try removing any existing files first by running: `rake assets:clobber`.
 
 ## Configure Apache
 
