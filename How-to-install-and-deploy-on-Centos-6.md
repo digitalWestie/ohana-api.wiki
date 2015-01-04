@@ -97,6 +97,16 @@ To create database run `rake db:create RAILS_ENV=production` from the applicatio
 
 To add the database tables run `rake db:migrate RAILS_ENV=production`. Running `rake db:migrate` or `rake db:create` on its own will by default create and migrate the database for the development environment. 
 
+**Importing data from a postgres dump**
+
+Alternatively, you can import data from a dump of an existing database. To do this create a database with no tables by becoming the postgres user then creating the database from the psql console: 
+
+`su - postgres` 
+`psql`
+`CREATE DATABASE ohana_api_production WITH OWNER ohana_api ENCODING 'UTF8';`
+
+Once you've done this you can list your databases using `\l` from the psql console. To import a dump to this database run `psql -f filenamed.dump db_name` (as postgres user). So in this case: `psql -f filenamed.dump ohana_api_production`.
+
 **Setup categories**
 
 From your application's root directory run `rake db:seed` to setup the default categories. This runs the script in `db/seeds.rb`.
