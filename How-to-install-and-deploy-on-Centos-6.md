@@ -117,9 +117,15 @@ Replace following details with your credentials:
 ```
 Once you are finished with the rails console type `exit` to quit the console.
 
+**Make assets available in production** 
+
+In a production environment Rails apps use the [Asset Pipeline](http://guides.rubyonrails.org/asset_pipeline.html) to compress and fingerprint image, JavaScript, and CSS assets. Therefore these assets need to be compiled before they are available to the application. 
+
+To compile assets run: `RAILS_ENV=production rake assets:precompile`. If this process is interrupted or doesn't work try removing any existing files first by running: `rake assets:clean`.
+
 ## Configure Apache
 
-In your apache configuration file (generally found in `/etc/httpd/conf/httpd.conf`) you will need to set the document root and server name e.g.
+In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.conf`) you will need to set the document root and server name e.g.
  
 ```
 <VirtualHost *:80>
