@@ -108,7 +108,11 @@ Alternatively, you can import data from a dump of an existing database. To do th
 Once you've done this you can list your databases using `\l` from the psql console. To import a dump to this database run `psql -f filenamed.dump db_name` (as postgres user). So in this case: `psql -f filenamed.dump ohana_api_production`.
 
 Heroku note...
-To dump from heroku get postgres location & credentials: `heroku config` using postgres://[username]:[password]@[host ip].compute-1.amazonaws.com:5432/[database name]. This can then be dumped with the following command: `pg_dump --host=<host_name> --port=<port> --username=<username> --password <dbname> > output.sql` 
+To dump from heroku get postgres location & credentials: `heroku config` using 
+`postgres://[username]:[password]@[host]:5432/[database name]`.
+
+This can then be dumped with the following command: 
+`pg_dump --host=<host_name> --port=<port> --username=<username> --password <dbname> > output.sql` 
 
 **Setup categories**
 
