@@ -75,11 +75,15 @@ Install git source control unless already installed: `yum install git`
 
 Get a copy of the code: `git clone <repository location>` e.g. `git clone https://github.com/digitalWestie/ohana-api`
 
+**Use Ruby version 2.1.2**
+
+The Ohana application uses Ruby 2.1.2 to install this using rvm run: `rvm install ruby-2.1.2`, then to use it run: `rvm use ruby-2.1.2`.
+
 **Install Ohana's required gems** 
 
-`bundle install` - this will install the gems listed in the application's `Gemfile` 
+To install the gems required by the application navigate to the application directory and run: `bundle install`. This will install the gems listed in the application's `Gemfile`. 
 
-**Setup the postgres database**
+**Setup the Postgres database**
 
 Create a postgres database user with the same username and password as found in `ohana-api/config/database.yml`.
 
@@ -112,3 +116,21 @@ Replace following details with your credentials:
   a.confirm!
 ```
 Once you are finished with the rails console type `exit` to quit the console.
+
+## Configure Apache
+
+In your apache configuration file (generally found in `/etc/httpd/conf/httpd.conf`) you will need to set the document root and server name e.g.
+ 
+```
+<VirtualHost *:80>
+    ServerName data.clacksweb.org.uk
+    DocumentRoot /var/www/html/ohana-api/public
+    <Directory /var/www/html/ohana-api/public>
+        Allow from all
+        Options -MultiViews
+        # Uncomment this if you're on Apache >= 2.4:
+        #Require all granted
+        PassengerRuby /usr/local/rvm/gems/ruby-2.1.2/wrappers/ruby
+    </Directory>
+</VirtualHost>
+```
