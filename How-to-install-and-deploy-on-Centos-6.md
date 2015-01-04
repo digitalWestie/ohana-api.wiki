@@ -83,6 +83,12 @@ The Ohana application uses Ruby 2.1.2 to install this using rvm run: `rvm instal
 
 To install the gems required by the application navigate to the application directory and run: `bundle install`. This will install the gems listed in the application's `Gemfile`. 
 
+**Configure environment variables**
+
+Inside the config folder, you will find a file named application.example.yml. Copy its contents to a new file called application.yml, and read through the documentation. 
+
+Inside the config folder, you will also find a file called settings.yml. In that file, there are many settings you can, and should, customize. Read through the documentation to learn how you can customize the app to suit your needs.
+
 **Setup the Postgres database**
 
 Create a postgres database user with the same username and password as found in `ohana-api/config/database.yml`.
@@ -90,12 +96,6 @@ Create a postgres database user with the same username and password as found in 
 To create database run `rake db:create RAILS_ENV=production` from the application's root directory.
 
 To add the database tables run `rake db:migrate RAILS_ENV=production`. Running `rake db:migrate` or `rake db:create` on its own will by default create and migrate the database for the development environment. 
-
-**Configure environment variables**
-
-Inside the config folder, you will find a file named application.example.yml. Copy its contents to a new file called application.yml, and read through the documentation. 
-
-Inside the config folder, you will also find a file called settings.yml. In that file, there are many settings you can, and should, customize. Read through the documentation to learn how you can customize the app to suit your needs.
 
 **Setup categories**
 
