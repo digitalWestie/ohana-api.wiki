@@ -87,9 +87,9 @@ To install the gems required by the application navigate to the application dire
 
 Create a postgres database user with the same username and password as found in `ohana-api/config/database.yml`.
 
-To create database run `rake db:create` from the application's root directory.
+To create database run `rake db:create RAILS_ENV=production` from the application's root directory.
 
-To add the database tables run `rake db:migrate`.
+To add the database tables run `rake db:migrate RAILS_ENV=production`. Running `rake db:migrate` or `rake db:create` on its own will by default create and migrate the database for the development environment. 
 
 **Configure environment variables**
 
