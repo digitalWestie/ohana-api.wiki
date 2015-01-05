@@ -111,16 +111,6 @@ Replace `<username>` with the user-name you have specified in `config/database.y
 
 To import a plain-text dump to this new database run: `psql -U <username> --password ohana_api_production < <dump filename>`, again replacing `<username>` with the user from the config. file and specifying the appropriate file name.
 
-Use the username and password 
-
-
-Heroku note...
-To dump from heroku get postgres location & credentials: `heroku config` using 
-`postgres://[username]:[password]@[host]:5432/[database name]`.
-
-This can then be dumped with the following command: 
-`pg_dump --host=<host_name> --port=<port> --username=<username> --password <dbname> > output.sql` 
-
 **Setup categories**
 
 From your application's root directory run `rake db:seed` to setup the default categories. This runs the script in `db/seeds.rb`.
