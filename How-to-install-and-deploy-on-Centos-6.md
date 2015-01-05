@@ -105,9 +105,14 @@ Alternatively, you can import data from a dump of an existing database. To do th
 
 `psql`
 
-`CREATE DATABASE ohana_api_production WITH OWNER ohana_api ENCODING 'UTF8';`
+`CREATE DATABASE ohana_api_production WITH OWNER <username> ENCODING 'UTF8';`
 
-Once you've done this you can list your databases using `\l` from the psql console. To import a dump to this database run `psql -f filenamed.dump db_name` (as postgres user). So in this case: `psql -f filenamed.dump ohana_api_production`.
+Replace `<username>` with the user-name you have specified in `config/database.yml`. Once you've done this you can list your databases using `\l` from the psql console. 
+
+To import a plain-text dump to this new database run: `psql -U <username> --password ohana_api_production < <dump filename>`, again replacing `<username>` with the user from the config. file and specifying the appropriate file name.
+
+Use the username and password 
+
 
 Heroku note...
 To dump from heroku get postgres location & credentials: `heroku config` using 
