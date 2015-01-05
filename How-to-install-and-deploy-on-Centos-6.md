@@ -154,3 +154,9 @@ In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.con
     </Directory>
 </VirtualHost>
 ```
+
+Once this is done you should be able to access and use the application.
+
+## Optimising Requests
+
+By default, the app uses the geocoder gem for geocoding postcodes, and uses Google's service for lookups. If you'd like to use a different lookup service supported by the geocoder gem, set it on line 2 of `config/initializers/geocoder.rb`. You can also cache geocoding requests to improve the app's performance. Read more about this on the wiki page, [Customizing the geocoding configuration](https://github.com/digitalWestie/ohana-api/wiki/Customizing-the-geocoding-configuration).
