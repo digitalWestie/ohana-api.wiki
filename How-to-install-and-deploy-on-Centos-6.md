@@ -102,7 +102,9 @@ To add the database tables run `rake db:migrate RAILS_ENV=production`. Running `
 Alternatively, you can import data from a dump of an existing database. To do this create a database with no tables by becoming the postgres user then creating the database from the psql console: 
 
 `su - postgres` 
+
 `psql`
+
 `CREATE DATABASE ohana_api_production WITH OWNER ohana_api ENCODING 'UTF8';`
 
 Once you've done this you can list your databases using `\l` from the psql console. To import a dump to this database run `psql -f filenamed.dump db_name` (as postgres user). So in this case: `psql -f filenamed.dump ohana_api_production`.
