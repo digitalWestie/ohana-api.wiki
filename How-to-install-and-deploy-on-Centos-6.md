@@ -154,8 +154,9 @@ In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.con
     </Directory>
 </VirtualHost>
 ```
+The ruby location `PassengerRuby`, can be found using: `passenger-config --ruby-command`.
 
-Once this is done you should be able to access and use the application.
+Once this is done you should be able to visit the application from your browser.
 
 ## Optimising Requests
 
