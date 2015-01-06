@@ -147,7 +147,7 @@ In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.con
  
 ```
 <VirtualHost *:80>
-    ServerName data.clacksweb.org.uk
+    ServerName ohana.clacksweb.org.uk
     DocumentRoot /var/www/html/ohana-api/public
     <Directory /var/www/html/ohana-api/public>
         Allow from all
