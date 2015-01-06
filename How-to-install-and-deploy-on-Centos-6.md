@@ -154,7 +154,7 @@ In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.con
         Options -MultiViews
         # Uncomment this if you're on Apache >= 2.4:
         #Require all granted
-        PassengerRuby /usr/local/rvm/gems/ruby-2.1.2/wrappers/ruby
+        PassengerRuby /usr/local/rvm/gems/ruby-2.1.2@ohana-api/wrappers/ruby
     </Directory>
 </VirtualHost>
 ```
