@@ -160,7 +160,15 @@ In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.con
 ```
 The ruby location `PassengerRuby`, can be found using: `passenger-config --ruby-command`.
 
-Once this is done restart the server and you should be able to visit the application from your browser.
+**Setup permissions**
+
+Make sure the application's directories are readable by Apache:
+`chown -R apache:apache ohana_api`
+
+Once this is done restart the server and you should be able to visit the application from your browser. 
+If there any issues you can check the logs, typically located in: `/var/log/httpd`.
+
+To restart the application itself: `touch tmp/restart.txt`
 
 ## Optimising Requests
 
