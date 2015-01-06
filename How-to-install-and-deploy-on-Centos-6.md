@@ -158,7 +158,11 @@ In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.con
     </Directory>
 </VirtualHost>
 ```
-The ruby location `PassengerRuby`, can be found using: `passenger-config --ruby-command`.
+The ruby location `PassengerRuby`, can be found by navigating to the application directory and then running: 
+
+`passenger-config --ruby-command`
+
+If this is not available, try installing the passenger gem, so that the command can be made available: `gem install passenger`.
 
 **Setup permissions**
 
