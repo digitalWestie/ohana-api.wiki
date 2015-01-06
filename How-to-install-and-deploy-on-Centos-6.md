@@ -160,7 +160,7 @@ In your Apache configuration file (generally found in `/etc/httpd/conf/httpd.con
 ```
 The ruby location `PassengerRuby`, can be found using: `passenger-config --ruby-command`.
 
-Once this is done you should be able to visit the application from your browser.
+Once this is done restart the server and you should be able to visit the application from your browser.
 
 ## Optimising Requests
 
