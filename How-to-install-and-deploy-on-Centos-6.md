@@ -13,15 +13,14 @@ Before you can run Ohana API, you'll need to have the following software package
 ### Installing [RVM and Ruby][ruby]
 
 Visit http://rvm.io and download gpg then curl latest rvm (don't download rails with it).
-Follow set up instructions which should suggest: 
+
+Follow set up instructions which should include: 
   
-  Adding user admin to group rvm (usermod -G rvm admin).
-  run source /etc/profile.d....
-  logout and login
+Adding all users that will use rvm to the rvm group. E.g. `usermod -G rvm admin` or `usermod -G rvm apache` then running `source /etc/profile.d/rvm.sh`.
 
 Installing Ruby version 2.1.2 using rvm: `rvm install ruby-2.1.2`
 
-Test this by calling `which ruby`
+Test this by calling `which ruby`.
 
 Other useful RVM commands:
 
