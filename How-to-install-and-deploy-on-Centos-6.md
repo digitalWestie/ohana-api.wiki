@@ -45,7 +45,7 @@ Run the Phusion Passenger installer: `passenger-install-apache2-module`
 
 At the end of the installation process, you will be asked to copy and paste a configuration snippet (containing LoadModule, PassengerRoot, etc.) into your Apache configuration file. If you’re upgrading, then you already had a similar configuration snippet. Be sure to remove the old one before pasting the new one.
 
-Copy and paste the load module text below existing text in httpd.conf (best put this with the other LoadModule calls). You will also be given an example document root, paste this into httpd.conf too. Once this is done restart the server.
+Copy and paste the load module text below existing text in `/etc/httpd/conf/httpd.conf` (best put this with the other LoadModule calls). You will also be given an example document root, paste this into httpd.conf too. Once this is done restart the server.
 
 Verify that Phusion Passenger is installed and running by restarting your web server and running: `passenger-memory-stats`. You should see a list of processes with memory usage stats. 
 
