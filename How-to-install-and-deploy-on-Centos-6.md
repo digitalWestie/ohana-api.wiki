@@ -53,7 +53,7 @@ Verify that Phusion Passenger is installed and running by restarting your web se
 
 Follow the guide covered in section ['3.1. Tutorial/example: writing and deploying a Hello World Rack application'](https://www.phusionpassenger.com/documentation/Users%20guide%20Apache.html#_tutorial_example_writing_and_deploying_a_hello_world_rack_application) of the Phusion Passenger guide. 
 
-Create an application folder, within that, create folders app, public, and tmp folders, then paste helloworld code into config.ru under the application folder. 
+Create an application folder (preferably in `/var/www/html`), within that, create folders app, public, and tmp folders, then paste helloworld code into config.ru under the application folder. 
 
 Setup httpd.conf to point to the application/public folder e.g.:
 
