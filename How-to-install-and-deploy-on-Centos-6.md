@@ -114,7 +114,7 @@ To import a plain-text dump to this new database run: `psql -U <username> --pass
 
 If you imported data as in the step above you can skip this step. 
 
-From your application's root directory run `rake db:seed` to setup the default categories. This runs the script in `db/seeds.rb`.
+From your application's root directory run `RAILS_ENV=production rake db:seed` to setup the default categories. This runs the script in `db/seeds.rb`.
 
 **Add a super admin**
 
