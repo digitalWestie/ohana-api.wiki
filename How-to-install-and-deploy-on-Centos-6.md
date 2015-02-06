@@ -85,9 +85,9 @@ To install the gems required by the application navigate to the application dire
 If you get the following error: 
 
 `An error occurred while installing pg (0.17.1), and Bundler cannot continue.
-Make sure that `gem install pg -v '0.17.1'` succeeds before bundling.`
+Make sure that `gem install pg -v '0.17.1' succeeds before bundling.`
 
-Install the following:
+You should install the following:
 
 `sudo yum install postgresql-libs postgresql-devel`
 
