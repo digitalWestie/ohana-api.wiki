@@ -82,6 +82,15 @@ The Ohana application uses Ruby 2.1.2 to install this using rvm run: `rvm instal
 
 To install the gems required by the application navigate to the application directory and run: `bundle install`. This will install the gems listed in the application's `Gemfile`. 
 
+If you get the following error: 
+
+`An error occurred while installing pg (0.17.1), and Bundler cannot continue.
+Make sure that `gem install pg -v '0.17.1'` succeeds before bundling.`
+
+Install the following:
+
+`sudo yum install postgresql-libs postgresql-devel`
+
 **Configure environment variables**
 
 Inside the config folder, you will find a file named application.example.yml. Copy its contents to a new file called application.yml, and read through the documentation. 
