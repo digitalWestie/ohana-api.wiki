@@ -101,9 +101,10 @@ Inside the config folder, you will also find a file called settings.yml. In that
 **Setup the Postgres database**
 
 Create a postgres database user with the same username and password as found in `ohana-api/config/database.yml`. First, enter the postgres console: `su postgres` and `psql`. Once in the console create a user with: 
-`CREATE ROLE <username> WITH CREATEDB LOGIN PASSWORD '<password>';`
 
-To create database run `rake db:create RAILS_ENV=production` from the application's root directory. If you get an error about a JS runtime not being available e.g. `ExecJS::RuntimeUnavailable: Could not find a JavaScript runtime.` then try installing nodejs with: `yum install nodejs`.
+`CREATE ROLE <username> WITH CREATEDB LOGIN PASSWORD '<password>';` 
+
+To create a database you can use the ruby migration scripts. Exit the postgres console and run: `rake db:create RAILS_ENV=production` (from the application's root directory). If you get an error about a JS runtime not being available e.g. `ExecJS::RuntimeUnavailable: Could not find a JavaScript runtime.` then try installing nodejs with: `yum install nodejs`.
 
 To add the database tables run `rake db:migrate RAILS_ENV=production`. Running `rake db:migrate` or `rake db:create` on its own will by default create and migrate the database for the development environment. 
 
