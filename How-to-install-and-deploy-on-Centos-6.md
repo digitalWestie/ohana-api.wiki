@@ -9,7 +9,7 @@ Before you can run Ohana API, you'll need to have the following software package
 [ruby]: https://github.com/codeforamerica/howto/blob/master/Ruby.md
 [node]: https://github.com/codeforamerica/howto/blob/master/Node.js.md
 
-For installing postgresql I recommend following [this](http://www.unixmen.com/postgresql-9-4-released-install-centos-7/) and then this [guide](http://www.cyberciti.biz/faq/psql-fatal-ident-authentication-failed-for-user/).
+For installing postgresql I recommend following [this](http://www.unixmen.com/postgresql-9-4-released-install-centos-7/) (for installing) and then this [guide](http://www.cyberciti.biz/faq/psql-fatal-ident-authentication-failed-for-user/) (for configuring authentication).
 
 ### Installing [RVM and Ruby][ruby]
 
